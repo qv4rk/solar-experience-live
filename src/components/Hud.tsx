@@ -76,6 +76,7 @@ export function Hud() {
   const showWells = useCosmos((s) => s.showWells);
   const showOumuamua = useCosmos((s) => s.showOumuamua);
   const showPlanet9 = useCosmos((s) => s.showPlanet9);
+  const showCaves = useCosmos((s) => s.showCaves);
   const eclipseWide = useCosmos((s) => s.eclipseWide);
   const chartOn = useCosmos((s) => s.chartOn);
   const patch = useCosmos((s) => s.patch);
@@ -205,6 +206,7 @@ export function Hud() {
         <label><input type="checkbox" checked={showWells} onChange={(e) => patch({ showWells: e.target.checked })} /> Wells</label>
         <label><input type="checkbox" checked={showOumuamua} onChange={(e) => patch({ showOumuamua: e.target.checked })} /> ʻOumuamua</label>
         <label><input type="checkbox" checked={showPlanet9} onChange={(e) => patch({ showPlanet9: e.target.checked })} /> Planet 9</label>
+        <label><input type="checkbox" checked={showCaves} onChange={(e) => patch({ showCaves: e.target.checked })} /> Caves</label>
       </aside>
 
       <div className="panel-tabs">
@@ -321,6 +323,7 @@ export function Hud() {
           <p className="kicker">{note.kicker}</p>
           <h2>{note.title}</h2>
           <p>{note.body}</p>
+          {note.image && <img src={note.image} alt="" style={{ maxWidth: "100%", marginTop: 8, borderRadius: 4 }} />}
         </article>
       )}
     </div>
