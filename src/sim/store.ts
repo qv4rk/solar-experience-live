@@ -3,7 +3,7 @@ import { create } from "zustand";
 export type Mode = "system" | "eclipse" | "chart";
 export type Panel = "none" | "time" | "eclipses" | "letters" | "chart";
 
-type Note = { kicker: string; title: string; body: string; href?: string; hrefLabel?: string } | null;
+type Note = { kicker: string; title: string; body: string; href?: string; hrefLabel?: string; image?: string } | null;
 
 type CosmoState = {
   mode: Mode;
@@ -16,6 +16,7 @@ type CosmoState = {
   showWells: boolean;
   showOumuamua: boolean;
   showPlanet9: boolean;
+  showCaves: boolean;
   panel: Panel;
   note: Note;
   chartOn: boolean;
@@ -38,6 +39,7 @@ export const useCosmos = create<CosmoState>((set) => ({
   showWells: true,
   showOumuamua: true,
   showPlanet9: true,
+  showCaves: false,
   panel: "none",
   note: null,
   chartOn: false,
